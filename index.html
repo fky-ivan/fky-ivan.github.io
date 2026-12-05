@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fan King Yeung Ivan | Accounting &amp; Finance</title>
+<style>
+  :root{
+    --bg:#ffffff; --panel:#f6f8fa; --text:#1f2328; --muted:#59636e; --line:#d8dee4;
+    --accent:#1f4e79; --accent-soft:#e8f0f8; --tag:#eef1f4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0d1117; --panel:#161b22; --text:#e6edf3; --muted:#9198a1; --line:#30363d;
+      --accent:#79b8ff; --accent-soft:#1b2a3a; --tag:#21262d; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+  nav .wrap{display:flex;gap:20px;align-items:center;overflow-x:auto;padding:12px 16px;max-width:1040px;margin:0 auto}
+  nav .brand{font-weight:700;color:var(--text);white-space:nowrap;margin-right:auto}
+  nav a{white-space:nowrap;font-size:15px}
+  .layout{max-width:1040px;margin:0 auto;padding:32px 16px;display:grid;grid-template-columns:240px 1fr;gap:48px}
+  aside{position:sticky;top:76px;align-self:start}
+  .avatar{width:120px;height:120px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;margin-bottom:14px}
+  aside h2{margin:0;font-size:22px} aside p{margin:6px 0;color:var(--muted);font-size:14px}
+  aside ul{list-style:none;padding:0;margin:14px 0 0;font-size:14px} aside li{margin:6px 0}
+  main section{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+  main section:last-child{border-bottom:0}
+  h1{font-size:34px;line-height:1.2;margin:0 0 6px}
+  h3.sec{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 16px}
+  .lead{font-size:18px;color:var(--muted);margin:0 0 16px}
+  .targets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+  .targets li{background:var(--accent-soft);color:var(--accent);padding:4px 12px;border-radius:999px;font-size:14px;font-weight:600}
+  .btns{display:flex;flex-wrap:wrap;gap:10px}
+  .btn{border:1px solid var(--accent);padding:8px 16px;border-radius:6px;font-weight:600;font-size:15px}
+  .btn.primary{background:var(--accent);color:var(--bg)}
+  .item{margin-bottom:22px} .item:last-child{margin-bottom:0}
+  .item-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px}
+  .item h4{margin:0;font-size:17px} .when{color:var(--muted);font-size:14px}
+  .item .role{color:var(--muted);font-size:15px;margin:2px 0 6px}
+  .item ul{margin:6px 0 0;padding-left:20px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column}
+  .card h4{margin:0 0 6px;font-size:17px}
+  .card p{margin:0 0 10px;font-size:15px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+  .tags span{background:var(--tag);border-radius:4px;padding:2px 8px;font-size:12px;color:var(--muted)}
+  .card .links{margin-top:auto;font-size:14px;display:flex;gap:14px}
+  .skills{display:grid;grid-template-columns:140px 1fr;gap:6px 16px;margin:0}
+  .skills dt{font-weight:600} .skills dd{margin:0}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px;border-top:1px solid var(--line)}
+  @media (max-width:760px){
+    .layout{grid-template-columns:1fr;gap:24px;padding-top:24px}
+    aside{position:static;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    .avatar{width:80px;height:80px;font-size:28px;margin:0}
+    aside ul{width:100%;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px} aside li{margin:0}
+    h1{font-size:28px}
+    .skills{grid-template-columns:1fr} .skills dd{margin-bottom:8px}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">Fan King Yeung Ivan</a>
+  <a href="#education">Education</a>
+  <a href="#experience">Experience</a>
+  <a href="#projects">Projects</a>
+  <a href="#leadership">Leadership</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+
+<div class="layout" id="top">
+  <aside>
+    <div class="avatar" aria-hidden="true">IF</div>
+    <div>
+      <h2>Fan King Yeung Ivan</h2>
+      <p>BBA (Accounting &amp; Finance)<br>The University of Hong Kong, 2028<br>Penultimate year</p>
+      <p>Hong Kong</p>
+    </div>
+    <ul>
+      <li><a href="resume.pdf">Résumé (PDF)</a></li>
+      <li><a href="https://github.com/fky-ivan">GitHub</a></li>
+      <li><a href="mailto:FanKingYeung@gmail.com">Email</a></li>
+      <li><a href="https://wa.me/85292022307">WhatsApp</a></li>
+      <li><a href="tel:+85292022307">+852 9202 2307</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <section>
+      <h1>Hi, I'm Ivan.</h1>
+      <p class="lead">I'm a penultimate-year Accounting and Finance student at The University of Hong Kong. I use Excel, Power BI, and R to analyse financial data and turn it into clear recommendations.</p>
+      <ul class="targets">
+        <li>Accounting</li>
+        <li>Corporate Finance</li>
+        <li>Data Analytics</li>
+      </ul>
+      <div class="btns">
+        <a class="btn primary" href="resume.pdf">Download Résumé (PDF)</a>
+        <a class="btn" href="https://github.com/fky-ivan">GitHub</a>
+        <a class="btn" href="mailto:FanKingYeung@gmail.com">Email Me</a>
+      </div>
+    </section>
+
+    <section id="education">
+      <h3 class="sec">Education</h3>
+      <div class="item">
+        <div class="item-head"><h4>The University of Hong Kong</h4><span class="when">Sep 2024 – Jun 2028</span></div>
+        <p class="role">Bachelor of Business Administration — Double Major: Accounting &amp; Finance · Hong Kong</p>
+        <ul>
+          <li>Introduction to Financial Accounting (Grade A, equivalent to GPA 4.0)</li>
+          <li>Intermediate Financial Accounting I (Grade A, equivalent to GPA 4.0)</li>
+          <li>Derivatives (Grade A, equivalent to GPA 4.0)</li>
+          <li>Investments and Portfolio Analysis (Grade A-, equivalent to GPA 3.7)</li>
+          <li>Corporate Finance (Grade A-, equivalent to GPA 3.7)</li>
+          <li>Analysis of Economic Data (Grade A-, equivalent to GPA 3.7)</li>
+          <li>Introduction to Marketing (Grade A-, equivalent to GPA 3.7)</li>
+          <li>Basic Mathematics for Business and Economics (Grade A-, equivalent to GPA 3.7)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="experience">
+      <h3 class="sec">Experience</h3>
+      <div class="item">
+        <div class="item-head"><h4>Jobsdb x Prudential Case Competition 2026</h4><span class="when">Jun 2026 – Jul 2026</span></div>
+        <p class="role">Participant — Financial Analysis Competition</p>
+        <ul>
+          <li>Conducted comprehensive analysis of financial positions, income streams, and expense patterns of two retired individuals</li>
+          <li>Researched financial products and devised tailored asset allocation strategies to align with client goals</li>
+          <li>Developed risk and liquidity management plans to address client needs effectively</li>
+          <li>Delivered impactful presentations on financial recommendations, earning positive feedback for clarity and relevance</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h3 class="sec">Projects</h3>
+      <div class="cards">
+        <article class="card">
+          <h4>Internal Control Weaknesses, Restatements, and Financial Reporting Quality</h4>
+          <div class="tags"><span>R</span><span>tidyverse</span><span>ggplot2</span><span>R Markdown</span></div>
+          <p>We examine whether S&amp;P 500 firms with material internal-control weaknesses or restatements engage in more earnings management, and whether analysts have a harder time forecasting those firms’ earnings, using Audit Analytics, Compustat, CRSP, and I/B/E/S data for 2004–2023 accessed through WRDS.</p>
+          <p><strong>Finding:</strong> The regressions do not find a distinguishable discretionary-accruals gap associated with either indicator. Internal-control-weakness estimates are imprecise because material weaknesses are rare in this sample. Neither group shows a reliable difference in absolute forecast error or forecast dispersion.</p>
+          <div class="links"><a href="https://fky-ivan.github.io/Internal-Control-Weaknesses-Restatements-and-Analyst-Forecasts/">Live report</a><a href="https://github.com/fky-ivan/Internal-Control-Weaknesses-Restatements-and-Analyst-Forecasts">Code on GitHub</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="leadership">
+      <h3 class="sec">Leadership</h3>
+      <div class="item">
+        <div class="item-head"><h4>Linguistics Society, The University of Hong Kong</h4><span class="when">Nov 2025 – Nov 2026</span></div>
+        <p class="role">Financial Officer &amp; External Secretary — Academic Organization</p>
+        <ul>
+          <li>Prepared annual financial budgets and semi-annual and annual financial reports, ensuring financial transparency and compliance</li>
+          <li>Organized and managed bazaar fundraising events, achieving significant contributions to society operations</li>
+          <li>Secured funding for multiple society events, ensuring smooth execution and member engagement</li>
+          <li>Represented the society in external communications, including liaison with the department of linguistics and other stakeholders</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h3 class="sec">Skills</h3>
+      <dl class="skills">
+        <dt>Tools</dt><dd>Spreadsheet Financial Modelling, Microsoft Excel, Microsoft Power BI, Power Query</dd>
+        <dt>Data &amp; coding</dt><dd>R, C/C++</dd>
+        <dt>Languages</dt><dd>English (Fluent), Mandarin Chinese (Fluent), Cantonese Chinese (Native), Spanish (Basic)</dd>
+        <dt>Interests</dt><dd>Chess (Gold Prize, Oxford International College’s 2023 Chess Tournament), reading novels</dd>
+      </dl>
+    </section>
+
+    <section id="contact">
+      <h3 class="sec">Contact</h3>
+      <p>The fastest way to reach me is by email: <a href="mailto:FanKingYeung@gmail.com">FanKingYeung@gmail.com</a>. You can also <a href="https://wa.me/85292022307">WhatsApp</a> or call me on <a href="tel:+85292022307">+852 9202 2307</a>.</p>
+    </section>
+  </main>
+</div>
+
+<footer>Built with GitHub Pages. Last updated December 2026.</footer>
+</body>
+</html>
