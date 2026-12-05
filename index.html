@@ -6,13 +6,28 @@
 <title>Fan King Yeung Ivan | Accounting &amp; Finance</title>
 <style>
   :root{
+    color-scheme:light;
     --bg:#ffffff; --panel:#f6f8fa; --text:#1f2328; --muted:#59636e; --line:#d8dee4;
     --accent:#1f4e79; --accent-soft:#e8f0f8; --tag:#eef1f4;
   }
   @media (prefers-color-scheme: dark){
-    :root{ --bg:#0d1117; --panel:#161b22; --text:#e6edf3; --muted:#9198a1; --line:#30363d;
-      --accent:#79b8ff; --accent-soft:#1b2a3a; --tag:#21262d; }
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#0d1117; --panel:#161b22; --text:#e6edf3; --muted:#9198a1; --line:#30363d;
+      --accent:#79b8ff; --accent-soft:#1b2a3a; --tag:#21262d;
+    }
   }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0d1117; --panel:#161b22; --text:#e6edf3; --muted:#9198a1; --line:#30363d;
+    --accent:#79b8ff; --accent-soft:#1b2a3a; --tag:#21262d;
+  }
+  .theme-toggle{
+    margin-left:4px;background:transparent;border:1px solid var(--line);color:var(--text);
+    border-radius:6px;padding:4px 10px;font:inherit;font-size:13px;font-weight:600;
+    cursor:pointer;white-space:nowrap;
+  }
+  .theme-toggle:hover{background:var(--panel)}
   *{box-sizing:border-box}
   html{scroll-padding-top:80px}
   body{margin:0;background:var(--bg);color:var(--text);
@@ -71,6 +86,12 @@
     .skills{grid-template-columns:1fr} .skills dd{margin-bottom:8px}
   }
 </style>
+<script>
+  (function () {
+    var t = localStorage.getItem("theme");
+    if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
 </head>
 <body>
 
@@ -82,6 +103,7 @@
   <a href="#leadership">Leadership</a>
   <a href="#skills">Skills</a>
   <a href="#contact">Contact</a>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">Dark</button>
 </div></nav>
 
 <div class="layout" id="top">
@@ -216,5 +238,36 @@
 </div>
 
 <footer>© 2026 Fan King Yeung Ivan. Built with GitHub Pages. Last updated December 2026.</footer>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById("theme-toggle");
+    function systemDark() {
+      return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    }
+    function current() {
+      var t = root.getAttribute("data-theme");
+      if (t === "light" || t === "dark") return t;
+      return systemDark() ? "dark" : "light";
+    }
+    function updateLabel() {
+      var isDark = current() === "dark";
+      btn.textContent = isDark ? "Light" : "Dark";
+      btn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    }
+    function apply(t) {
+      root.setAttribute("data-theme", t);
+      localStorage.setItem("theme", t);
+      updateLabel();
+    }
+    btn.addEventListener("click", function () {
+      apply(current() === "dark" ? "light" : "dark");
+    });
+    updateLabel();
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
+      if (!localStorage.getItem("theme")) updateLabel();
+    });
+  })();
+</script>
 </body>
 </html>
