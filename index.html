@@ -52,6 +52,15 @@
   .skills{display:grid;grid-template-columns:140px 1fr;gap:6px 16px;margin:0}
   .skills dt{font-weight:600} .skills dd{margin:0}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:24px 16px;border-top:1px solid var(--line)}
+  .contact-form{display:grid;gap:12px;max-width:520px;margin-top:4px}
+  .contact-form label{display:grid;gap:4px;font-weight:600;font-size:14px}
+  .contact-form input,.contact-form textarea{
+    font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);
+    border-radius:6px;padding:8px 10px;width:100%}
+  .contact-form textarea{min-height:120px;resize:vertical}
+  .contact-form button{font:inherit;cursor:pointer}
+  .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+  .contact-sink{display:none;width:0;height:0;border:0}
   @media (max-width:760px){
     .layout{grid-template-columns:1fr;gap:24px;padding-top:24px}
     aside{position:static;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
@@ -85,9 +94,7 @@
     <ul>
       <li><a href="resume.pdf">Résumé (PDF)</a></li>
       <li><a href="https://github.com/fky-ivan">GitHub</a></li>
-      <li><a href="mailto:FanKingYeung@gmail.com">Email</a></li>
-      <li><a href="https://wa.me/85292022307">WhatsApp</a></li>
-      <li><a href="tel:+85292022307">+852 9202 2307</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
   </aside>
 
@@ -103,7 +110,7 @@
       <div class="btns">
         <a class="btn primary" href="resume.pdf">Download Résumé (PDF)</a>
         <a class="btn" href="https://github.com/fky-ivan">GitHub</a>
-        <a class="btn" href="mailto:FanKingYeung@gmail.com">Email Me</a>
+        <a class="btn" href="#contact">Contact</a>
       </div>
     </section>
 
@@ -178,7 +185,31 @@
 
     <section id="contact">
       <h3 class="sec">Contact</h3>
-      <p>The fastest way to reach me is by email: <a href="mailto:FanKingYeung@gmail.com">FanKingYeung@gmail.com</a>. You can also <a href="https://wa.me/85292022307">WhatsApp</a> or call me on <a href="tel:+85292022307">+852 9202 2307</a>.</p>
+      <p>The fastest way to reach me is the form below.</p>
+      <iframe class="contact-sink" name="contact-sink" title="" tabindex="-1"></iframe>
+      <form class="contact-form" id="contact-form" action="https://docs.google.com/forms/d/e/1FAIpQLScF18Na0QpDgTtqVlwz6a6eKhMB3O6rXxpg6ChXa2u0QFY-6w/formResponse" method="POST" target="contact-sink">
+        <label>Your name
+          <input type="text" name="entry.2005620554" autocomplete="name" required>
+        </label>
+        <label>Your email
+          <input type="email" name="entry.1045781291" autocomplete="email" required>
+        </label>
+        <label>Message
+          <textarea name="entry.1065046570" required></textarea>
+        </label>
+        <button class="btn primary" type="submit">Send message</button>
+      </form>
+      <p id="contact-thanks" hidden>Thanks, your message was sent.</p>
+      <script>
+        document.getElementById("contact-form").addEventListener("submit", function () {
+          var form = this;
+          setTimeout(function () {
+            form.reset();
+            form.hidden = true;
+            document.getElementById("contact-thanks").hidden = false;
+          }, 400);
+        });
+      </script>
     </section>
   </main>
 </div>
