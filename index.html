@@ -39,8 +39,8 @@
   nav a{white-space:nowrap;font-size:15px}
   .layout{max-width:1040px;margin:0 auto;padding:32px 16px;display:grid;grid-template-columns:240px 1fr;gap:48px}
   aside{position:sticky;top:76px;align-self:start}
-  .avatar{width:120px;height:120px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
-    display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;margin-bottom:14px}
+  .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:center 18%;
+    display:block;margin-bottom:14px;background:var(--accent-soft)}
   aside h2{margin:0;font-size:22px} aside p{margin:6px 0;color:var(--muted);font-size:14px}
   aside ul{list-style:none;padding:0;margin:14px 0 0;font-size:14px} aside li{margin:6px 0}
   main section{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
@@ -108,7 +108,7 @@
 
 <div class="layout" id="top">
   <aside>
-    <div class="avatar" aria-hidden="true">IF</div>
+    <img class="avatar" src="photo.jpg" alt="Fan King Yeung Ivan">
     <div>
       <h2>Fan King Yeung Ivan</h2>
       <p>BBA (Accounting &amp; Finance)<br>The University of Hong Kong, 2028<br>Penultimate year</p>
@@ -124,7 +124,7 @@
   <main>
     <section>
       <h1>Hi, I'm Ivan.</h1>
-      <p class="lead">I'm a penultimate-year Accounting and Finance student at The University of Hong Kong. I use Excel, Power BI, and R to analyse financial data and turn it into clear recommendations.</p>
+      <p class="lead">I'm a penultimate-year student at The University of Hong Kong, double majoring in Accounting and Finance. I use Excel, Power BI, and R to analyse financial data and turn it into clear recommendations.</p>
       <ul class="targets">
         <li>Accounting</li>
         <li>Finance</li>
@@ -178,13 +178,6 @@
           <p><strong>Findings.</strong> In this S&amp;P 500 sample, the project finds no statistically significant evidence that firms with material internal-control weaknesses or restatements manage earnings more. It also finds no statistically significant evidence that analysts forecast those firms’ earnings less accurately or with more disagreement.</p>
           <p><strong>Methods.</strong> Industry-and-year and firm-and-year OLS fixed-effects regressions with firm controls, and standard errors clustered by firm and year.</p>
           <div class="links"><a href="https://fky-ivan.github.io/Internal-Control-Weaknesses-Restatements-and-Analyst-Forecasts/">Live report</a><a href="https://github.com/fky-ivan/Internal-Control-Weaknesses-Restatements-and-Analyst-Forecasts">Code on GitHub</a></div>
-        </article>
-        <article class="card">
-          <h4>A Hong Kong Five-Factor Asset Pricing Model</h4>
-          <div class="tags"><span>R</span><span>tidyverse</span><span>R Markdown</span></div>
-          <p><strong>Findings.</strong> In the complete five-factor sample of 353 months, from July 1997 to November 2026, RMW is the only factor mean with a t-statistic above 3 (0.59% per month, t = 3.24). In the HML spanning regressions, adding CMA alone lowers the HML intercept, while adding RMW alone raises it. None of the SMB spanning intercepts has a t-statistic above 2 in absolute value.</p>
-          <p><strong>Methods.</strong> Monthly 2×3 sorts on size with book-to-market, operating profitability, and investment, following Fama and French (2015). Prices, annual accounts, and the security master are WRDS Compustat Global, including inactive securities. The risk-free rate is HKMA 1-month HIBOR.</p>
-          <div class="links"><a href="https://fky-ivan.github.io/Hong-Kong-Five-Factor-Asset-Pricing-Model/">Live report</a><a href="https://github.com/fky-ivan/Hong-Kong-Five-Factor-Asset-Pricing-Model">Code on GitHub</a></div>
         </article>
       </div>
     </section>
