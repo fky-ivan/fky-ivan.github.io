@@ -39,8 +39,27 @@
   nav a{white-space:nowrap;font-size:15px}
   .layout{max-width:1040px;margin:0 auto;padding:32px 16px;display:grid;grid-template-columns:240px 1fr;gap:48px}
   aside{position:sticky;top:76px;align-self:start}
+  .avatar-button{padding:0;border:0;background:transparent;cursor:pointer;display:block;margin:0 0 14px}
+  .avatar-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:50%}
   .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:center 18%;
-    display:block;margin-bottom:14px;background:var(--accent-soft)}
+    display:block;background:var(--accent-soft)}
+  .photo-viewer{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.9);display:none;
+    align-items:center;justify-content:center;padding:48px 16px 24px}
+  .photo-viewer.open{display:flex}
+  .photo-viewer-stage{position:relative;line-height:0;max-width:min(92vw,640px)}
+  .photo-viewer-stage img{display:block;max-width:min(92vw,640px);max-height:82vh;width:auto;height:auto}
+  .photo-viewer-caption{position:absolute;left:0;right:0;bottom:0;line-height:1.45;
+    background:rgba(0,0,0,.72);color:#fff;padding:12px 16px;font-size:15px;
+    opacity:0;pointer-events:none;transition:opacity .15s ease}
+  .photo-viewer-stage:hover .photo-viewer-caption,
+  .photo-viewer-stage:focus-within .photo-viewer-caption,
+  .photo-viewer.show-caption .photo-viewer-caption{opacity:1;pointer-events:auto}
+  .photo-viewer-caption a{color:#fff;text-decoration:underline}
+  .photo-viewer-close{position:fixed;top:12px;right:16px;width:40px;height:40px;border:0;
+    border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:28px;line-height:1;
+    cursor:pointer}
+  .photo-viewer-close:hover{background:rgba(255,255,255,.28)}
+  body.photo-open{overflow:hidden}
   aside h2{margin:0;font-size:22px} aside p{margin:6px 0;color:var(--muted);font-size:14px}
   aside ul{list-style:none;padding:0;margin:14px 0 0;font-size:14px} aside li{margin:6px 0}
   main section{padding-bottom:28px;margin-bottom:28px;border-bottom:1px solid var(--line)}
@@ -80,6 +99,7 @@
   @media (max-width:760px){
     .layout{grid-template-columns:1fr;gap:24px;padding-top:24px}
     aside{position:static;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    .avatar-button{margin:0}
     .avatar{width:80px;height:80px;font-size:28px;margin:0}
     aside ul{width:100%;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:4px} aside li{margin:0}
     h1{font-size:28px}
@@ -108,10 +128,12 @@
 
 <div class="layout" id="top">
   <aside>
-    <img class="avatar" src="photo.jpg" alt="Fan King Yeung Ivan">
+    <button type="button" class="avatar-button" id="avatar-open" aria-haspopup="dialog" aria-controls="photo-viewer" aria-label="View a larger photo of Fan King Yeung Ivan">
+      <img class="avatar" src="photo.jpg" alt="Fan King Yeung Ivan">
+    </button>
     <div>
       <h2>Fan King Yeung Ivan</h2>
-      <p>BBA (Accounting &amp; Finance)<br>The University of Hong Kong, 2028<br>Penultimate year</p>
+      <p>Bachelor of Business Administration (Accounting &amp; Finance)<br>The University of Hong Kong, 2028<br>Penultimate year</p>
       <p>Hong Kong</p>
     </div>
     <ul>
@@ -266,6 +288,55 @@
     updateLabel();
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
       if (!localStorage.getItem("theme")) updateLabel();
+    });
+  })();
+</script>
+
+<div class="photo-viewer" id="photo-viewer" role="dialog" aria-modal="true" aria-label="Larger photo of Fan King Yeung Ivan" hidden>
+  <button type="button" class="photo-viewer-close" id="photo-viewer-close" aria-label="Close photo">×</button>
+  <div class="photo-viewer-stage" id="photo-viewer-stage" tabindex="0">
+    <img src="photo.jpg" alt="Fan King Yeung Ivan">
+    <div class="photo-viewer-caption">
+      Fan King Yeung Ivan<br>
+      <a href="photo.jpg">View the full photo</a>
+    </div>
+  </div>
+</div>
+<script>
+  (function () {
+    var viewer = document.getElementById("photo-viewer");
+    var openBtn = document.getElementById("avatar-open");
+    var closeBtn = document.getElementById("photo-viewer-close");
+    var stage = document.getElementById("photo-viewer-stage");
+    var lastFocus = null;
+    function openViewer() {
+      lastFocus = document.activeElement;
+      viewer.hidden = false;
+      viewer.classList.add("open");
+      viewer.classList.remove("show-caption");
+      document.body.classList.add("photo-open");
+      closeBtn.focus();
+    }
+    function closeViewer() {
+      viewer.classList.remove("open");
+      viewer.classList.remove("show-caption");
+      viewer.hidden = true;
+      document.body.classList.remove("photo-open");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    openBtn.addEventListener("click", openViewer);
+    closeBtn.addEventListener("click", closeViewer);
+    viewer.addEventListener("click", function (e) {
+      if (e.target === viewer) closeViewer();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && viewer.classList.contains("open")) closeViewer();
+    });
+    stage.addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
+      if (window.matchMedia("(hover: none)").matches) {
+        viewer.classList.toggle("show-caption");
+      }
     });
   })();
 </script>
